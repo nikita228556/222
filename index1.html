@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>С праздником, любимая 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --rose:#ff4d79;
+    --rose-dark:#d81b60;
+    --blush:#ffe4ec;
+    --cream:#fff7fa;
+    --ink:#4a2c36;
+    --shadow:0 18px 50px rgba(216,27,96,.25);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{height:100%;}
+  body{
+    font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    background:linear-gradient(150deg,#ffe0ec 0%,#ffc2d6 40%,#ff9ab8 100%);
+    color:var(--ink);
+    min-height:100dvh;
+    display:flex;align-items:center;justify-content:center;
+    padding:16px;
+    overflow:hidden;
+    position:relative;
+  }
+
+  /* ===== ЛЕТЯЩИЕ СЕРДЕЧКИ ===== */
+  .hearts-bg{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0;}
+  .heart{
+    position:absolute;bottom:-10%;font-size:22px;opacity:0;
+    animation:floatUp linear forwards;will-change:transform,opacity;
+    filter:drop-shadow(0 2px 6px rgba(216,27,96,.35));
+  }
+  @keyframes floatUp{
+    0%{transform:translateY(0) rotate(0deg) scale(.6);opacity:0;}
+    10%{opacity:.9;}
+    90%{opacity:.6;}
+    100%{transform:translateY(-115vh) rotate(45deg) scale(1.15);opacity:0;}
+  }
+
+  /* ===== ИНТРО ===== */
+  .intro{
+    position:fixed;inset:0;z-index:50;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:linear-gradient(150deg,#ff9ab8,#ff4d79);
+    color:#fff;text-align:center;padding:24px;
+    transition:opacity .8s ease, visibility .8s ease;
+  }
+  .intro.hide{opacity:0;visibility:hidden;}
+  .intro-heart{
+    font-size:76px;margin-bottom:18px;
+    animation:beat 1.1s ease-in-out infinite;
+    filter:drop-shadow(0 6px 20px rgba(0,0,0,.2));
+  }
+  @keyframes beat{0%,100%{transform:scale(1);}50%{transform:scale(1.22);}}
+  .intro h1{
+    font-family:'Playfair Display',serif;font-style:italic;font-weight:700;
+    font-size:clamp(28px,8vw,46px);line-height:1.15;
+    text-shadow:0 4px 20px rgba(0,0,0,.2);
+    animation:fadeUp 1s ease .2s both;
+  }
+  .intro p{margin-top:14px;font-size:clamp(14px,4vw,17px);opacity:.9;animation:fadeUp 1s ease .5s both;}
+  .intro .tap{
+    margin-top:34px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;
+    opacity:.85;animation:pulse 1.8s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{opacity:.4;}50%{opacity:1;}}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+
+  /* ===== КАРТОЧКА ===== */
+  .card{
+    position:relative;z-index:2;
+    background:var(--cream);border-radius:28px;
+    padding:28px 22px 24px;width:100%;max-width:460px;
+    max-height:calc(100dvh - 32px);overflow-y:auto;
+    box-shadow:var(--shadow);
+    animation:cardIn .55s cubic-bezier(.2,.8,.2,1);
+    scrollbar-width:thin;
+  }
+  .card::-webkit-scrollbar{width:5px;}
+  .card::-webkit-scrollbar-thumb{background:#ffb3c9;border-radius:10px;}
+  @keyframes cardIn{from{opacity:0;transform:translateY(24px) scale(.97);}to{opacity:1;transform:translateY(0) scale(1);}}
+
+  .progress{display:flex;gap:6px;justify-content:center;margin-bottom:20px;}
+  .dot{width:26px;height:5px;border-radius:10px;background:#ffd0dd;transition:background .35s, width .35s;}
+  .dot.active{background:var(--rose);width:38px;}
+
+  h2{
+    font-family:'Playfair Display',serif;font-style:italic;font-weight:700;
+    color:var(--rose-dark);font-size:clamp(20px,5.5vw,25px);
+    text-align:center;line-height:1.25;margin-bottom:20px;
+  }
+
+  /* ===== ПОЛЯ ===== */
+  input[type="text"], textarea, select{
+    width:100%;padding:15px 16px;border:2px solid var(--blush);
+    border-radius:16px;font-family:inherit;font-size:16px;
+    color:var(--ink);background:#fff;outline:none;margin-bottom:16px;
+    transition:border-color .25s, box-shadow .25s;
+  }
+  input:focus, textarea:focus, select:focus{
+    border-color:var(--rose);box-shadow:0 0 0 4px rgba(255,77,121,.12);
+  }
+  textarea{resize:none;min-height:120px;}
+  label.field-label{
+    display:block;font-size:13px;font-weight:600;color:#a86478;
+    margin-bottom:8px;text-transform:uppercase;letter-spacing:.06em;
+  }
+
+  /* ===== КАЛЕНДАРЬ ===== */
+  .date-wrap{background:#fff;border:2px solid var(--blush);border-radius:16px;padding:12px;margin-bottom:16px;}
+  .date-wrap input[type="date"]{
+    width:100%;border:none;padding:8px 4px;
+    font-family:inherit;font-size:16px;color:var(--ink);
+    outline:none;background:transparent;
+  }
+
+  /* ===== КНОПКА ===== */
+  .btn{
+    width:100%;padding:16px;border:none;border-radius:16px;
+    background:linear-gradient(135deg,#ff6b9d,var(--rose-dark));
+    color:#fff;font-family:inherit;font-size:17px;font-weight:700;
+    cursor:pointer;letter-spacing:.02em;
+    box-shadow:0 10px 24px rgba(216,27,96,.35);
+    transition:transform .15s, box-shadow .25s;
+  }
+  .btn:active{transform:scale(.97);}
+  .btn:hover{box-shadow:0 14px 32px rgba(216,27,96,.45);}
+
+  /* ===== КАТАЛОГ С ФОТО ===== */
+  .catalog{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;}
+  .tile{
+    position:relative;border-radius:16px;overflow:hidden;
+    aspect-ratio:1/1;cursor:pointer;border:3px solid transparent;
+    transition:transform .2s, border-color .25s, box-shadow .25s;
+    box-shadow:0 6px 16px rgba(216,27,96,.15);
+  }
+  .tile:active{transform:scale(.96);}
+  .tile.selected{
+    border-color:var(--rose);
+    box-shadow:0 0 0 4px rgba(255,77,121,.18), 0 10px 24px rgba(216,27,96,.3);
+  }
+  .tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s;}
+  .tile.selected img{transform:scale(1.06);}
+  .tile::after{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(to top,rgba(74,20,40,.72) 0%,rgba(74,20,40,.05) 55%,transparent 100%);
+  }
+  .tile span{
+    position:absolute;left:0;right:0;bottom:10px;text-align:center;
+    color:#fff;font-weight:700;font-size:14px;z-index:2;
+    text-shadow:0 2px 6px rgba(0,0,0,.4);padding:0 6px;
+  }
+  .tile .check{
+    position:absolute;top:8px;right:8px;z-index:3;
+    width:26px;height:26px;border-radius:50%;background:var(--rose);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;
+    opacity:0;transform:scale(.4);transition:opacity .25s, transform .25s;
+  }
+  .tile.selected .check{opacity:1;transform:scale(1);}
+
+  .custom-place{display:none;animation:fadeUp .3s ease;}
+  .custom-place.show{display:block;}
+
+  /* ===== ФИНАЛ: ТОЛЬКО МЕСТО И ВРЕМЯ ===== */
+  .final{text-align:center;}
+  .final .big-heart{
+    font-size:70px;animation:beat 1s ease-in-out infinite;
+    margin-bottom:12px;display:block;
+  }
+  .final h2{margin-bottom:18px;}
+  .final-info{
+    background:#fff;border:2px solid var(--blush);border-radius:20px;
+    padding:22px 18px;display:flex;flex-direction:column;gap:14px;
+  }
+  .final-info .row{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    font-size:19px;font-weight:700;color:var(--rose-dark);
+  }
+  .final-info .row .ic{font-size:22px;}
+
+  /* ===== ВСПЛЫВАЮЩАЯ НАДПИСЬ JE T'AIME ===== */
+  .love-overlay{
+    position:fixed;inset:0;z-index:100;
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(150deg,#ff9ab8,#ff4d79);
+    opacity:0;visibility:hidden;
+    transition:opacity .6s ease, visibility .6s ease;
+  }
+  .love-overlay.show{opacity:1;visibility:visible;}
+  .love-text{
+    font-family:'Playfair Display',serif;font-style:italic;font-weight:700;
+    font-size:clamp(48px,16vw,110px);
+    color:#fff;text-shadow:0 8px 40px rgba(0,0,0,.25);
+    transform:translateY(120vh);
+    opacity:0;
+  }
+  .love-overlay.show .love-text{
+    animation:loveRise 1.8s cubic-bezier(.2,.9,.3,1.1) .15s forwards;
+  }
+  @keyframes loveRise{
+    0%{transform:translateY(120vh);opacity:0;}
+    60%{transform:translateY(-10px);opacity:1;}
+    75%{transform:translateY(6px);}
+    100%{transform:translateY(0);opacity:1;}
+  }
+  .love-overlay .love-heart{
+    position:absolute;bottom:14%;font-size:54px;
+    animation:beat 1s ease-in-out infinite;
+    opacity:0;
+  }
+  .love-overlay.show .love-heart{animation:beat 1s ease-in-out infinite, heartIn .8s ease 1.2s forwards;}
+  @keyframes heartIn{to{opacity:1;}}
+
+  /* ===== МОБИЛЬНАЯ АДАПТАЦИЯ ===== */
+  @media (max-width:420px){
+    body{padding:10px;}
+    .card{padding:22px 16px 20px;border-radius:22px;}
+    .catalog{gap:9px;}
+    .tile span{font-size:13px;bottom:7px;}
+    .final-info .row{font-size:17px;}
+  }
+  @media (max-height:640px){
+    .intro-heart{font-size:56px;}
+    .card{padding-top:20px;padding-bottom:18px;}
+    h2{margin-bottom:14px;}
+    textarea{min-height:100px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ЛЕТЯЩИЕ СЕРДЕЧКИ -->
+<div class="hearts-bg" id="heartsBg"></div>
+
+<!-- ИНТРО -->
+<div class="intro" id="intro">
+  <div class="intro-heart">💖</div>
+  <h1>С праздником,<br>любимая!</h1>
+  <p>Это маленький подарок, сделанный с любовью</p>
+  <div class="tap">Нажми, чтобы открыть</div>
+</div>
+
+<!-- КАРТОЧКА -->
+<div class="card" id="card"></div>
+
+<!-- ВСПЛЫВАЮЩАЯ НАДПИСЬ JE T'AIME -->
+<div class="love-overlay" id="loveOverlay">
+  <div class="love-text">Je t'aime</div>
+  <div class="love-heart">💖</div>
+</div>
+
+<script>
+/* ================= НАСТРОЙКА ПОЧТЫ (Formspree) ================= */
+/* Твой URL уже вставлен. Первый раз Formspree пришлёт письмо
+   с подтверждением формы — нажми кнопку в письме. */
+const FORMSPREE_URL = "https://formspree.io/f/myejpjoo";
+
+/* ================= ДАННЫЕ ================= */
+const answers = {};
+
+const pages = [
+  { key:'meet',   title:'Какая была наша первая прогулка ? 🥰',      type:'text',     placeholder:'Напиши...' },
+  { key:'chat',   title:'Когда мы начали общаться? 💬', type:'date' },
+  { key:'expect', title:'Что ты ждёшь от этого дня? 💭', type:'textarea',
+    placeholder:'Распиши, что тебе хочется...' },
+  { key:'place',  title:'Куда бы ты хотела пойти? 🌸',  type:'catalog' }
+];
+
+/* ================= КАТАЛОГ С ФОТО ================= */
+const catalogItems = [
+  {label:'Кафе ☕',        value:'Кафе ☕',        img:'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=400&q=80'},
+  {label:'Кино 🎬',        value:'Кино 🎬',        img:'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=400&q=80'},
+  {label:'Зоопарк 🦁',     value:'Зоопарк 🦁',     img:'https://images.unsplash.com/photo-1549366021-9f761d450615?auto=format&fit=crop&w=400&q=80'},
+  {label:'Отметим дома 🏠',value:'Отметим дома 🏠',img:'https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=400&q=80'},
+  {label:'Свой выбор ✏️',  value:'Свой выбор ✏️',  img:'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=400&q=80'}
+];
+
+let current = 0;
+
+/* ================= ЛЕТЯЩИЕ СЕРДЕЧКИ ================= */
+const heartEmojis = ['💖','💕','💗','❤️','💘','🩷'];
+function spawnHeart(){
+  const bg = document.getElementById('heartsBg');
+  const h = document.createElement('div');
+  h.className = 'heart';
+  h.textContent = heartEmojis[Math.floor(Math.random()*heartEmojis.length)];
+  h.style.left = Math.random()*100 + 'vw';
+  h.style.fontSize = (16 + Math.random()*26) + 'px';
+  const dur = 7 + Math.random()*7;
+  h.style.animationDuration = dur + 's';
+  bg.appendChild(h);
+  setTimeout(()=>h.remove(), dur*1000 + 200);
+}
+setInterval(spawnHeart, 380);
+for(let i=0;i<8;i++) setTimeout(spawnHeart, i*150);
+
+/* ================= РЕНДЕР ================= */
+function render(){
+  const card = document.getElementById('card');
+
+  if(current >= pages.length){ renderFinal(); return; }
+
+  const p = pages[current];
+  const dots = pages.map((_,i)=>`<div class="dot ${i===current?'active':''}"></div>`).join('');
+
+  let html = `<div class="progress">${dots}</div><h2>${p.title}</h2>`;
+
+  if(p.type === 'text'){
+    html += `<input type="text" id="inp" placeholder="${p.placeholder}" value="${answers[p.key]||''}">
+             <button class="btn" onclick="next()">Далее →</button>`;
+  }
+  else if(p.type === 'textarea'){
+    html += `<textarea id="inp" placeholder="${p.placeholder}">${answers[p.key]||''}</textarea>
+             <button class="btn" onclick="next()">Далее →</button>`;
+  }
+  else if(p.type === 'date'){
+    html += `<label class="field-label">Выбери дату 📅</label>
+             <div class="date-wrap">
+               <input type="date" id="inp" value="${answers[p.key]||''}">
+             </div>
+             <button class="btn" onclick="next()">Далее →</button>`;
+  }
+  else if(p.type === 'catalog'){
+    const tiles = catalogItems.map(it=>`
+      <div class="tile" data-value="${it.value}" onclick="chooseTile(this)">
+        <img src="${it.img}" alt="${it.label}" loading="lazy">
+        <div class="check">✓</div>
+        <span>${it.label}</span>
+      </div>`).join('');
+
+    html += `
+      <div class="catalog">${tiles}</div>
+      <div class="custom-place" id="customWrap">
+        <input type="text" id="customPlace" placeholder="Напиши свой вариант...">
+      </div>
+      <label class="field-label">Во сколько? ⏰</label>
+      <select id="timeSel">
+        ${Array.from({length:24},(_,h)=>{
+          const v = String(h).padStart(2,'0')+':00';
+          return `<option value="${v}">${v}</option>`;
+        }).join('')}
+      </select>
+      <button class="btn" onclick="next()">Готово 💖</button>`;
+  }
+
+  card.innerHTML = html;
+  card.scrollTop = 0;
+
+  if(p.type === 'text' || p.type === 'textarea'){
+    const inp = document.getElementById('inp');
+    inp.focus();
+    if(p.type === 'text'){
+      inp.addEventListener('keydown', e=>{ if(e.key === 'Enter') next(); });
+    }
+  }
+
+  if(p.type === 'catalog' && answers.place){
+    document.querySelectorAll('.tile').forEach(t=>{
+      if(t.dataset.value === answers.place) t.classList.add('selected');
+    });
+    if(answers.place === 'Свой выбор ✏️'){
+      document.getElementById('customWrap').classList.add('show');
+    }
+  }
+}
+
+function chooseTile(el){
+  document.querySelectorAll('.tile').forEach(t=>t.classList.remove('selected'));
+  el.classList.add('selected');
+  const val = el.dataset.value;
+  answers.place = val;
+  const wrap = document.getElementById('customWrap');
+  if(val === 'Свой выбор ✏️'){
+    wrap.classList.add('show');
+    document.getElementById('customPlace').focus();
+  } else {
+    wrap.classList.remove('show');
+    document.getElementById('customPlace').value = '';
+  }
+}
+
+function next(){
+  const p = pages[current];
+
+  if(p.type === 'text' || p.type === 'textarea'){
+    const val = document.getElementById('inp').value.trim();
+    if(!val){ shake(); alert('Напиши что-нибудь, пожалуйста 💕'); return; }
+    answers[p.key] = val;
+  }
+  else if(p.type === 'date'){
+    const val = document.getElementById('inp').value;
+    if(!val){ alert('Выбери дату, пожалуйста 📅'); return; }
+    answers[p.key] = val;
+  }
+  else if(p.type === 'catalog'){
+    if(!answers.place){ alert('Выбери вариант 💕'); return; }
+    const custom = document.getElementById('customPlace').value.trim();
+    if(answers.place === 'Свой выбор ✏️' && !custom){
+      alert('Напиши свой вариант 💕'); return;
+    }
+    if(answers.place === 'Свой выбор ✏️') answers.place = custom;
+    answers.time = document.getElementById('timeSel').value;
+  }
+
+  current++;
+  render();
+}
+
+function shake(){
+  const card = document.getElementById('card');
+  card.animate([
+    {transform:'translateX(0)'},{transform:'translateX(-8px)'},
+    {transform:'translateX(8px)'},{transform:'translateX(-5px)'},{transform:'translateX(0)'}
+  ],{duration:350});
+}
+
+function formatDate(iso){
+  if(!iso) return '';
+  const [y,m,d] = iso.split('-');
+  return `${d}.${m}.${y}`;
+}
+
+/* ================= ОТПРАВКА НА ПОЧТУ (Formspree) ================= */
+function sendToEmail(){
+  const payload = {
+    "Где познакомились": answers.meet || '',
+    "Когда начали общаться": formatDate(answers.chat) || '',
+    "Что ждёт от этого дня": answers.expect || '',
+    "Место": answers.place || '',
+    "Время": answers.time || ''
+  };
+  fetch(FORMSPREE_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    body: JSON.stringify(payload)
+  }).catch(()=>{ /* даже если сеть недоступна — не ломаем финал */ });
+}
+
+/* ================= ФИНАЛ: ТОЛЬКО МЕСТО И ВРЕМЯ ================= */
+function renderFinal(){
+  sendToEmail();
+
+  document.getElementById('card').innerHTML = `
+    <div class="final">
+      <span class="big-heart">💖</span>
+      <h2>Договорились!</h2>
+      <div class="final-info">
+        <div class="row"><span class="ic">🌸</span>${answers.place}</div>
+        <div class="row"><span class="ic">⏰</span>${answers.time}</div>
+      </div>
+    </div>`;
+
+  setTimeout(showLove, 2200);
+}
+
+function showLove(){
+  const overlay = document.getElementById('loveOverlay');
+  overlay.classList.add('show');
+  setTimeout(()=>{
+    overlay.style.transition = 'opacity 1s ease, visibility 1s ease';
+    overlay.style.opacity = '0';
+    overlay.style.visibility = 'hidden';
+    setTimeout(()=>{
+      document.body.innerHTML = `
+        <div style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+        background:linear-gradient(150deg,#ffe0ec,#ff9ab8);">
+          <div style="font-size:64px;animation:beat 1.2s infinite;">💖</div>
+        </div>`;
+      const style = document.createElement('style');
+      style.textContent = '@keyframes beat{0%,100%{transform:scale(1);}50%{transform:scale(1.2);}}';
+      document.head.appendChild(style);
+    }, 1100);
+  }, 4000);
+}
+
+/* ================= ИНТРО ================= */
+document.getElementById('intro').addEventListener('click', ()=>{
+  document.getElementById('intro').classList.add('hide');
+  render();
+});
+
+/* ================= СТАРТ ================= */
+render();
+</script>
+</body>
+</html>
